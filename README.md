@@ -1,3 +1,6 @@
+![status: work in progress](https://img.shields.io/badge/status-0.9.1-orange)
+![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
+
 # Masterpiece registration (MuseScore plugin)
 
 A MuseScore 4 plugin that writes the **registration** (which organ stops are on) of a
@@ -8,8 +11,10 @@ Masterpiece ([source](https://github.com/bonninr/masterpiece)) plays GrandOrgue,
 jOrgan organs and can be switched with MIDI notes. This plugin is an independent tool for it and is
 not part of Masterpiece itself.
 
-![status: work in progress](https://img.shields.io/badge/status-0.9.1-orange)
-![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
+
+![screenshot](MP-reg.png)
+
+
 
 ## How it works
 
