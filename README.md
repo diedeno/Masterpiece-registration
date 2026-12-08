@@ -1,4 +1,4 @@
-# Masterpiece registration
+# Masterpiece registration (MuseScore plugin)
 
 A MuseScore 4 plugin that writes the **registration** (which organ stops are on) of a
 [Masterpiece Organ](https://masterpieceorgan.com/) into a score, so MuseScore can play a
