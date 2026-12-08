@@ -8,7 +8,7 @@ Masterpiece ([source](https://github.com/bonninr/masterpiece)) plays GrandOrgue,
 jOrgan organs and can be switched with MIDI notes. This plugin is an independent tool for it and is
 not part of Masterpiece itself.
 
-![status: work in progress](https://img.shields.io/badge/status-0.9.0-orange)
+![status: work in progress](https://img.shields.io/badge/status-0.9.1-orange)
 ![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 ## How it works
@@ -40,7 +40,7 @@ particular organ.
 
 ## Install
 
-1. Copy `masterpiece-registration.qml` to `Documents/MuseScore4/Plugins/`.
+1. Copy `masterpiece-registration.qml` and `masterpiece-registration.png` (the picture shown in the plugin list) to `Documents/MuseScore4/Plugins/`.
 2. In MuseScore: **Home > Plugins**, enable *Masterpiece registration* (restart MuseScore if it
    is not listed).
 3. Start it from **Plugins > Composing/arranging tools**.
@@ -68,6 +68,23 @@ last organ used. You can switch organs from the dropdown at the top.
 **Read at cursor**: the stops of that chord are ticked. Change them, then press *Insert
 registration* again to replace the chord. Only chords made entirely of this organ's keyswitch notes
 are replaced, so a melody note is never overwritten by accident. Ctrl+Z undoes either action.
+
+**Report.** Select any note or rest on the registration staff and press **Report...**: the plugin
+lists every registration on that staff with its measure, grouped by division:
+
+```
+M1
+   Great: Gedackt 8, Voix Celeste 8
+   Pedal: Subbass 16
+M32  beat 3
+   Great: Gedackt 8, Rohrfloete 4
+   Pedal: Subbass 16
+```
+
+*Changes only* shows what is added (`+`) and removed (`-`) since the previous registration, and
+*Copy* puts the text on the clipboard. Chords that contain anything other than this organ's keyswitch
+notes are ignored, so music on the same staff does no harm. A pickup measure that is marked as
+irregular is not counted, as in MuseScore.
 
 **Options.**
 
