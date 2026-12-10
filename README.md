@@ -18,7 +18,7 @@ not part of Masterpiece itself.
 ## How it works
 
 In Masterpiece's MIDI map (`.mpmidi`) every stop, coupler and tremulant has an **ON note**, and
-one shared note (usually C-1) switches **everything off**. A registration is written in the score
+one shared note (C-1) switches **everything off**. A registration is written in the score
 as one chord:
 
 > cancel note + the ON note of every stop that is on
