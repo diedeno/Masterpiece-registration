@@ -1,4 +1,4 @@
-# Masterpiece registration
+# Masterpiece registration (MuseScore plugin)
 
 ![status: work in progress](https://img.shields.io/badge/status-0.9.2-orange)
 ![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
