@@ -1,7 +1,7 @@
-![status: work in progress](https://img.shields.io/badge/status-0.9.1-orange)
-![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
+# Masterpiece registration
 
-# Masterpiece registration (MuseScore plugin)
+![status: work in progress](https://img.shields.io/badge/status-0.9.2-orange)
+![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 A MuseScore 4 plugin that writes the **registration** (which organ stops are on) of a
 [Masterpiece Organ](https://masterpieceorgan.com/) into a score, so MuseScore can play a
@@ -12,9 +12,8 @@ jOrgan organs and can be switched with MIDI notes. This plugin is an independent
 not part of Masterpiece itself.
 
 
+
 ![screenshot](MP-reg.png)
-
-
 
 ## How it works
 
@@ -105,6 +104,15 @@ irregular is not counted, as in MuseScore.
 | Hauptwerk (compact form, as installed by Masterpiece) | works; divisions from the stop records |
 | GrandOrgue `.organ` | works (the file in the folder where you unpacked the organ); divisions are the manuals; stops that exist twice in a manual (a bass and a treble half) are shown as "(bass)" and "(treble)" |
 | jOrgan | via the `organ.xml` that Masterpiece makes in `~/.config/Masterpiece/jOrgan/<name>-<id>/`; the `.disposition` itself is not read |
+
+**Accented letters (Latin-1 files).** Some GrandOrgue `.organ` files are ISO-8859-1 rather than
+UTF-8 (Masterpiece accepts both). MuseScore's file reader only gives UTF-8 text, so in such a file
+"Rörflöjt" would show as "R?rfl?jt", and the status line says so. Two fixes:
+
+- convert the file once and choose the converted copy in the plugin (Masterpiece does not need it):
+  `iconv -f ISO-8859-1 -t UTF-8 old.organ > new.organ`
+- or start MuseScore with the environment variable `QML_XHR_ALLOW_FILE_READ=1`; the plugin then
+  reads the raw bytes and decodes them like Masterpiece does (UTF-8 if valid, else Latin-1).
 
 Masterpiece numbers the switches of a GrandOrgue organ as stop = 3000 + number, coupler = 4000 +
 number, tremulant = 6000 + number; the plugin follows that scheme (see
